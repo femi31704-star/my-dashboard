@@ -1,0 +1,180 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Gill Sans', sans-serif;
+    background-color: #1a1a1a;
+}
+
+/* Layout */
+/* fixed your comment properly */
+.page-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 270px;
+    background-color: #007a82;
+    color: white;
+    padding: 30px 20px;
+}
+
+/* Logo animation */
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    padding-left: 10px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+.main-menu p {
+    font-size: 12px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+
+.main-menu ul {
+    list-style: none;
+}
+
+.main-menu li a {
+    display: block;
+    padding: 12px 15px;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+
+.sidebar li.active a {
+    background-color: black;
+}
+
+.sidebar li a:hover {
+    transform: translateX(8px);
+    background-color: rgba(0,0,0,0.3);
+    border-left: 4px solid cyan;
+}
+
+/* Content */
+.content-area {
+    flex: 1;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #222;
+}
+
+.header-container input {
+    padding: 10px;
+    border-radius: 120px;
+    border: none;
+    width: 300px;
+    transition: 0.3s;
+}
+
+.header-container input:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px cyan;
+    outline: none;
+}
+
+/* Top nav */
+.top-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.top-nav a {
+    font-size: 20px;
+    transition: 0.2s;
+}
+
+.top-nav a:hover {
+    transform: scale(1.2);
+}
+
+/* Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+/* Cards */
+.card {
+    background: beige;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.4s;
+}
+
+/* Hover effect */
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    background: white;
+}
+
+/* ACTIVE (search result) */
+.card.active {
+    border: 2px solid cyan;
+    box-shadow: 0 0 20px cyan;
+}
+
+/* Icon */
+.card-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+/* Extra info (hidden by default) */
+.extra-info {
+    display: none;
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Show extra info when active */
+.card.active .extra-info {
+    display: block;
+}
